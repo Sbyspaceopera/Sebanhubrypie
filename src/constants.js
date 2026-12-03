@@ -39,7 +39,7 @@ export const GAMES = [
     id: 6,
     nom: 'Casse Briques',
     description: 'Casser toutes les briques sans faire tomber la balle',
-    joueurs: 0,
+    joueurs: 1,
     path: '/brickBreaker'
   }
 ]

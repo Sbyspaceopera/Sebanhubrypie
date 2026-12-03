@@ -6,8 +6,6 @@ import PaddleSprite from "../assets/paddle.png";
 import BrickSprite from "../assets/brick.png";
 
 function BrickBreaker({stopGame}){
-    
-    console.log("props reçues :", stopGame);
 
     useEffect(() => {
         function init(){
@@ -15,7 +13,6 @@ function BrickBreaker({stopGame}){
             const context = canvas.getContext("2d");
             let lastChrono = null;
             let score = 0;
-
             let animationId = null;
             let playing = true;
 
@@ -28,8 +25,7 @@ function BrickBreaker({stopGame}){
             const elementsCollision =[
                 {collisionBox: {...collisionWallBase, right:0}},
                 {collisionBox: {...collisionWallBase, left: canvas.width}},
-                {collisionBox: {...collisionWallBase, bottom: 15}},
-                //{collisionBox: {...collisionWallBase, top: canvas.height}}
+                {collisionBox: {...collisionWallBase, bottom: 15}}
             ];
 
             canvas.addEventListener("pointermove", (event) => {
@@ -58,7 +54,6 @@ function BrickBreaker({stopGame}){
                 }
 
                 async preload(){
-                    
                     if(!GameObject.assets.has(this.url)){
                         let asset = new Image();
                         asset.src = this.url;
@@ -76,7 +71,6 @@ function BrickBreaker({stopGame}){
                 }
 
                 get collisionBox(){
-
                     const left = this.position.x - this.size.w * this.origine.x;
                     const top = this.position.y - this.size.h * this.origine.y;
 
@@ -97,7 +91,6 @@ function BrickBreaker({stopGame}){
             }
 
             class Ball extends GameObject {
-
                 position = { x: undefined, y: undefined };
                 velocity = { x: 150, y: -150 };
 
@@ -167,7 +160,6 @@ function BrickBreaker({stopGame}){
                 animationId = requestAnimationFrame(refresh(lastChrono));
             });
 
-
             function refresh(chrono){
                 if(!playing) return;
                 let difTime = lastChrono === null? 0: (chrono - lastChrono)/1000;
@@ -190,7 +182,6 @@ function BrickBreaker({stopGame}){
                     location.reload();
                     return;
                 }
-
                 requestAnimationFrame(refresh);
             }
 
@@ -286,11 +277,9 @@ function BrickBreaker({stopGame}){
                         touch.x = null;
                         touch.y = null;
                     }
-
                     touch.time = time;
                     touch[axe] = coordonne;
                 }
-
                 verifyFace("x" , 1, left, top, bottom);
                 verifyFace("x", -1, right, top, bottom);
                 verifyFace("y", 1, top, left, right);
@@ -319,9 +308,8 @@ function BrickBreaker({stopGame}){
                     for(let j = 0; j < bricksLayout.count.row; j++){
 
                         let brickX = i * (bricksLayout.with + bricksLayout.padding) + bricksLayout.offset.left;
-
                         let brickY = j * (bricksLayout.height + bricksLayout.padding) + bricksLayout.offset.top;
-
+                        
                         let newBrick = new Brick(
                             BrickSprite,
                             context,
@@ -333,10 +321,8 @@ function BrickBreaker({stopGame}){
                         bricks.push(newBrick);
                     }
                 }
-
                 return bricks;
             }
-
             function drawScore(){
                 context.font = "18px Arial";
                 context.fillStyle = "#E0453F";
@@ -350,10 +336,8 @@ function BrickBreaker({stopGame}){
                 cancelAnimationFrame(animationId);
             }
         }
-
         const stop = init();
         return () => stop();
-
     }, []);
 
     return (
@@ -362,9 +346,6 @@ function BrickBreaker({stopGame}){
             <Canvas/>
         </div>
     );
-
 }
 
 export default BrickBreaker;
-
-

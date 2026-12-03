@@ -1,7 +1,6 @@
 .brickBreaker-launcher-container{
     width: min(100vw, 120vh);
     height:auto;
-
 }
 
 .brickBreaker-launcher-container *{

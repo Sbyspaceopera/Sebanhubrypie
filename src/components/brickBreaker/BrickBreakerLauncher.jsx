@@ -36,10 +36,9 @@ export default function BrickBreakerLauncher() {
             
         }catch(e){
             console.log(e)
-        }
-        
-        
+        }        
     }
+    
     return (
         <div className="brickBreaker-launcher-container">
         {isLaunched 
