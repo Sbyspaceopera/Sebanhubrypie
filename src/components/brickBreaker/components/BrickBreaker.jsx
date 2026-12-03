@@ -1,9 +1,9 @@
 import { useEffect} from "react";
 import Canvas from "./Canvas.jsx";
 import "./style.css";
-import BallSprite from "../assets/ball.png";
-import PaddleSprite from "../assets/paddle.png";
-import BrickSprite from "../assets/brick.png";
+import BallSprite from "../../../assets/brickBreaker/ball.png";
+import PaddleSprite from "../../../assets/brickBreaker/paddle.png";
+import BrickSprite from "../../../assets/brickBreaker/brick.png";
 
 function BrickBreaker({stopGame}){
 
@@ -92,7 +92,7 @@ function BrickBreaker({stopGame}){
 
             class Ball extends GameObject {
                 position = { x: undefined, y: undefined };
-                velocity = { x: 150, y: -150 };
+                velocity = { x: 200, y: -200 };
 
                 constructor(url, context){
                     super(url, context);
