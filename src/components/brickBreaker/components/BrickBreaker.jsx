@@ -1,18 +1,23 @@
 import { useEffect} from "react";
-import Canvas from "./components/Canvas.jsx";
+import Canvas from "./Canvas.jsx";
 import "./style.css";
-import BallSprite from "../../assets/brickBreaker/ball.png";
-import PaddleSprite from "../../assets/brickBreaker/paddle.png";
-import BrickSprite from "../../assets/brickBreaker/brick.png";
+import BallSprite from "../assets/ball.png";
+import PaddleSprite from "../assets/paddle.png";
+import BrickSprite from "../assets/brick.png";
 
-function BrickBreaker(){
-           
+function BrickBreaker({stopGame}){
+    
+    console.log("props reçues :", stopGame);
+
     useEffect(() => {
         function init(){
             const canvas = document.getElementById("canvasGame");
             const context = canvas.getContext("2d");
             let lastChrono = null;
             let score = 0;
+
+            let animationId = null;
+            let playing = true;
 
             const collisionWallBase = {
                 left: -Infinity,
@@ -23,7 +28,7 @@ function BrickBreaker(){
             const elementsCollision =[
                 {collisionBox: {...collisionWallBase, right:0}},
                 {collisionBox: {...collisionWallBase, left: canvas.width}},
-                {collisionBox: {...collisionWallBase, bottom: 18}},
+                {collisionBox: {...collisionWallBase, bottom: 15}},
                 //{collisionBox: {...collisionWallBase, top: canvas.height}}
             ];
 
@@ -156,18 +161,20 @@ function BrickBreaker(){
 
             Promise.all([ball, paddle, ...bricks].map((obj) => obj.preload())).then(() => 
             {
+                if(!playing) return;
                 ball.position.x = paddle.position.x ;
                 ball.position.y = paddle.collisionBox.top - ball.size.h / 2;
-                requestAnimationFrame(refresh(lastChrono));
+                animationId = requestAnimationFrame(refresh(lastChrono));
             });
 
 
             function refresh(chrono){
+                if(!playing) return;
                 let difTime = lastChrono === null? 0: (chrono - lastChrono)/1000;
                 lastChrono = chrono;
                 moveBall(difTime);
 
-                context.fillStyle = '#6c6b6b';
+                context.fillStyle = '#B3B3B3';
                 context.fillRect(0, 0, canvas.width, canvas.height);
                 ball.draw();
                 paddle.draw();
@@ -337,14 +344,23 @@ function BrickBreaker(){
                 context.textAlign = "left";
                 context.fillText(`Points : ${score}`, 5, 18);
             }
+
+            return () => {
+                playing = false;
+                cancelAnimationFrame(animationId);
+            }
         }
 
-        init();
+        const stop = init();
+        return () => stop();
 
     }, []);
 
     return (
-        <Canvas></Canvas>
+        <div>
+            <button className='brickBreaker-quit-button' onClick={stopGame}>QUITTER</button>
+            <Canvas/>
+        </div>
     );
 
 }

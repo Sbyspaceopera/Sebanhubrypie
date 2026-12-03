@@ -1,0 +1,21 @@
+*{
+    padding: 0;
+    margin: 0;
+}
+
+#canvasGame{
+    width: min(100vw, 120vh);
+    height: auto;
+
+    display: block;
+    touch-action: none;
+    
+}
+
+.brickBreaker-quit-button{
+    width:200px;
+    border-radius: 1rem;
+    background-color: var(--rouge);
+    color: var(--blanc);
+}
+

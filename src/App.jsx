@@ -6,7 +6,7 @@ import Layout from './components/Layout'
 import MinesweeperLauncher from './components/minesweeper/MinesweeperLauncher'
 import CheesyChess from './components/chess/CheesyChess'
 import GameOfLife from './components/gameOfLife/GameOfLife'
-import BrickBreaker from './components/brickBreaker/BrickBreaker'
+import BrickBreaker from './components/brickBreaker/BrickBreakerLauncher'
 
 export default function App(){
 
