@@ -1,10 +1,13 @@
-
 #root {
+  width: 100%;
+  max-width: none;
   min-height: 100vh;
+  margin: 0;
+  padding: 0;
+
   display: flex;
   flex-direction: column;
 }
-
 main {
   flex: 1;
   padding: 50px;
@@ -12,4 +15,7 @@ main {
 
 a{
   text-decoration: none;
+}
+main:has(.checkers-page) {
+  padding: 0;
 }

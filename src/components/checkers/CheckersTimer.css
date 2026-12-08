@@ -1,0 +1,77 @@
+/*MADE BY AI*/
+.checkers-timer {
+    position: absolute;
+    top: -94px;
+    right: calc(100% + 40px);
+
+    width: 220px;
+    padding: 15px;
+
+    background-color: var(--blanc);
+    border-radius: 15px;
+}
+
+.checkers-timer h3 {
+  text-align: center;
+  font-size: 16px;
+  margin: 0 0 15px;
+}
+
+.checkers-player {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+
+  padding: 10px;
+  border-radius: 8px;
+  margin-bottom: 10px;
+}
+
+.pink-player {
+  background-color: var(--petale);
+}
+
+.dark-player {
+  background-color: #F1EDEF;
+}
+
+.player-dot {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.pink-dot {
+  background-color: var(--sakura);
+}
+
+.dark-dot {
+  background-color: var(--prune);
+}
+
+.player-info {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  min-width: 0;
+}
+
+.player-info input {
+  width: 100%;
+  border: 2px solid var(--blanc);
+  border-radius: 6px;
+  padding: 5px 8px;
+  background-color: transparent;
+  color: var(--prune);
+  font-size: 14px;
+  outline: none;
+}
+
+.player-info input:focus {
+  border-color: var(--sakura);
+}
+
+.player-info strong {
+  font-size: 20px;
+}

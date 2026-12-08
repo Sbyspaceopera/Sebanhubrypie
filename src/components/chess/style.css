@@ -31,7 +31,7 @@
 }
 
 /* Dark mode palette */
-body.dark-theme {
+body.dark-theme .CheesyChess {
   --bg-color: #171513;
   --panel-bg: #231f1c;
   --text-primary: #f5ebe0;
@@ -53,11 +53,12 @@ body.dark-theme {
   -webkit-user-select: none;
 }
 
-body {
+.CheesyChess {
   background-color: var(--bg-color);
   color: var(--text-primary);
   font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-  min-height: 100vh;
+  width: 100%;
+  min-height: 80vh;
   display: flex;
   flex-direction: column;
   align-items: center;

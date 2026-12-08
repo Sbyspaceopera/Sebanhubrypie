@@ -1,0 +1,133 @@
+/*MADE BY AI*/
+.checkers-page {
+    width: 100%;
+    min-height: 80vh;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    padding: 30px;
+    box-sizing: border-box;
+
+    background-image: url('../../assets/fond-sakura.jpg');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
+.checkers-container {
+  width: 540px;
+  max-width: 100%;
+  padding: 15px;
+  background-color: var(--blanc);
+  border-radius: 20px;
+  text-align: center;
+}
+
+.checkers-container h1 {
+  margin: 0;
+  color: var(--prune);
+}
+
+.checkers-container p {
+  margin: 8px 0 15px;
+  color: var(--prune-doux);
+}
+
+.checkers-board {
+  display: grid;
+  grid-template-columns: repeat(10, 1fr);
+  grid-template-rows: repeat(10, 1fr);
+  width: 100%;
+  aspect-ratio: 1;
+}
+
+.checkers-cell {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-width: 0;
+  min-height: 0;
+}
+
+.checkers-cell.light {
+  background-color: var(--petale);
+}
+
+.checkers-cell.dark {
+  background-color: var(--prune-doux);
+}
+
+.checkers-piece {
+  width: 80%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  border: 2px solid rgba(255, 255, 255, 0.3);
+  box-shadow: inset 0 0 0 3px rgba(0, 0, 0, 0.12);
+}
+
+.checkers-piece.prune {
+    background-color: var(--prune);
+    border: 3px solid #302127;
+    box-shadow: inset 0 0 0 2px #927580;
+}
+
+.checkers-piece.pink {
+  background-color: var(--sakura);
+}
+
+.checkers-restart {
+  margin-top: 15px;
+  padding: 8px 25px;
+  border: none;
+  border-radius: 20px;
+  background-color: var(--sakura);
+  color: var(--prune);
+  cursor: pointer;
+}
+.checkers-board-wrapper {
+  position: relative;
+  width: 100%;
+}
+.checkers-piece {
+  cursor: pointer;
+}
+
+.checkers-piece.selected {
+  outline: 3px solid var(--rouge);
+  outline-offset: 2px;
+}
+.checkers-actions {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 12px;
+}
+
+.checkers-end-turn {
+    background-color: var(--prune);
+    color: var(--blanc);
+    border: none;
+    border-radius: 20px;
+    padding: 8px 20px;
+    cursor: pointer;
+    font-size: 14px;
+}
+
+.checkers-end-turn:hover {
+    background-color: var(--prune-doux);
+}
+.checkers-piece {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.checkers-king-icon {
+    width: 75%;
+    height: 75%;
+    object-fit: contain;
+    pointer-events: none;
+    user-select: none;
+}
