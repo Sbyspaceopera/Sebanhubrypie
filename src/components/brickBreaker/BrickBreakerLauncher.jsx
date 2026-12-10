@@ -43,7 +43,7 @@ export default function BrickBreakerLauncher() {
         <div className="brickBreaker-launcher-container">
         {isLaunched 
             ?
-            <BrickBreaker incrementPartyCounter={incrementPartyCounter} stopGame={stopGame} />
+            <BrickBreaker incrementPartyCounter={incrementPartyCounter} stopGame={stopGame} setIsLaunched={setIsLaunched} />
             :
             <form onSubmit={launchGame}>
                 <p class='informations'>Les contrôles de la raquette se font avec les mouvements de la souris.</p>

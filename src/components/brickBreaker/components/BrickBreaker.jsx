@@ -5,7 +5,7 @@ import BallSprite from "../../../assets/brickBreaker/ball.png";
 import PaddleSprite from "../../../assets/brickBreaker/paddle.png";
 import BrickSprite from "../../../assets/brickBreaker/brick.png";
 
-function BrickBreaker({stopGame}){
+function BrickBreaker({stopGame, setIsLaunched}){
 
     useEffect(() => {
         function init(){
@@ -179,7 +179,7 @@ function BrickBreaker({stopGame}){
 
                 if(bricks.length === 0){
                     alert("Vous avez gagné, félicitations !");
-                    location.reload();
+                    setIsLaunched(false)
                     return;
                 }
                 requestAnimationFrame(refresh);
@@ -221,7 +221,7 @@ function BrickBreaker({stopGame}){
 
                     if(ball.collisionBox.bottom > canvas.height){
                         alert("Vous avez perdu !");
-                        location.reload();
+                        setIsLaunched(false)
                         return;
                     }
 
