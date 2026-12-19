@@ -19,6 +19,7 @@ function GameGrid() {
             description={game.description}
             joueurs={game.joueurs}
             path={game.path}
+            screenshot={game.screenshot}
           />
         ))}
       </div>
